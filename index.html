@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mosriteowner の公開ページ一覧</title>
+<meta name="description" content="エンバーミング(遺体衛生保全)と火葬について、公開資料をもとに作った地図・グラフ・資料整理・クイズの入口です。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f1ea;--ink:#1c1b18;--sub:#5e5a51;--line:#d2cbbd;--link:#3d5239;--hover:#ebe6db}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.8 'Noto Sans JP',sans-serif;line-break:strict}
+.wrap{max-width:46rem;margin:0 auto;padding:3.5rem 1.25rem 3rem}
+h1,h2{font-family:'Shippori Mincho',serif;font-weight:600;line-height:1.4;margin:0}
+h1{font-size:clamp(1.7rem,1.3rem + 2vw,2.3rem)}
+h2{font-size:1.35rem;margin-top:3.25rem;padding-bottom:.6rem;border-bottom:1px solid var(--ink)}
+.lead{margin:1rem 0 0;color:var(--sub)}
+ul{list-style:none;margin:0;padding:0}
+.list>li{border-bottom:1px solid var(--line)}
+.item{display:block;padding:1.2rem .5rem;margin:0 -.5rem;color:inherit;text-decoration:none}
+.item:hover{background:var(--hover)}
+.item strong{display:block;font-weight:600;font-size:1.1rem;line-height:1.55;color:var(--link);text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.item span{display:block;margin-top:.35rem}
+.item small{display:block;margin-top:.35rem;font-size:.85rem;color:var(--sub)}
+.ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:.5rem;padding:0 0 1.3rem}
+.ch a{display:block;height:100%;padding:.6rem .8rem;border:1px solid var(--line);color:var(--link);font-size:.9rem;line-height:1.5;text-decoration:none}
+.ch a:hover{background:var(--hover);border-color:var(--link)}
+.ch small{color:var(--sub);white-space:nowrap}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+footer{margin-top:3.5rem;font-size:.85rem;color:var(--sub)}
+footer p{margin:.4rem 0}
+footer a{color:var(--link)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>公開ページ一覧</h1>
+<p class="lead">エンバーミング(遺体衛生保全)と火葬について、公開資料をもとに作った地図・グラフ・資料整理・クイズをまとめています。</p>
+</header>
+<main>
+<h2>エンバーミング</h2>
+<ul class="list">
+<li><a class="item" href="https://mosriteowner.github.io/embalming-center-map/"><strong>エンバーミングセンター分布マップ</strong><span>都道府県別のセンター数を色分けした地図です。センター数の推移、年間の実施件数、技術者数も見られます。</span><small>出典:日本遺体衛生保全協会(IFSA)の公表情報ほか。毎週自動で更新</small></a></li>
+<li><a class="item" href="https://mosriteowner.github.io/embalming-law-review/"><strong>エンバーミングは「死体損壊罪」に当たるのか</strong><span>厚生省研究班報告、公刊された判例、自主基準、文献の記述を整理したページです。</span><small>2026年12月公開。法的助言ではありません</small></a></li>
+<li><a class="item" href="https://mosriteowner.github.io/ifsa-quiz/"><strong>自主基準クイズ</strong><span>「改正・遺体衛生保全自主基準」(2010年改正版)を学ぶクイズです。全140問。ここを押すと前文から始まり、下から各章へ直接進めます。</span><small>2026年2月更新</small></a>
+<ul class="ch">
+<li><a href="https://mosriteowner.github.io/ifsa-quiz/index_common.html?data=quiz_ch1.json">第1章 遺体衛生保全処置の実施条件 <small>18問</small></a></li>
+<li><a href="https://mosriteowner.github.io/ifsa-quiz/index_common.html?data=quiz_ch2.json">第2章 処置の内容 <small>15問</small></a></li>
+<li><a href="https://mosriteowner.github.io/ifsa-quiz/index_common.html?data=quiz_ch3.json">第3章 エンバーマー等に関する規定 <small>39問</small></a></li>
+<li><a href="https://mosriteowner.github.io/ifsa-quiz/index_common.html?data=quiz_ch4.json">第4章 実施・管理規則 <small>33問</small></a></li>
+<li><a href="https://mosriteowner.github.io/ifsa-quiz/index_common.html?data=quiz_ch5.json">第5章 営業規則 <small>13問</small></a></li>
+<li><a href="https://mosriteowner.github.io/ifsa-quiz/index_common.html?data=quiz_ch6.json">第6章 処分審査 <small>4問</small></a></li>
+<li><a href="https://mosriteowner.github.io/ifsa-quiz/index_common.html?data=quiz_ch7.json">第7章 委員会等 <small>8問</small></a></li>
+<li><a href="https://mosriteowner.github.io/ifsa-quiz/index_common.html?data=quiz_ch8.json">第8章 改正 <small>2問</small></a></li>
+</ul></li>
+</ul>
+<h2>火葬</h2>
+<ul class="list">
+<li><a class="item" href="https://mosriteowner.github.io/kasouba-map/"><strong>全国の火葬場マップ</strong><span>1,400件の火葬場を、設置主体別に色分けした地図です。位置は概略です。</span><small>出典:厚生労働省「全国火葬場データベース」(令和元年6月1日現在)</small></a></li>
+<li><a class="item" href="https://mosriteowner.github.io/cremation-burial-chart/"><strong>米国の火葬率と土葬率の推移</strong><span>1995年から2024年までの変化を示すグラフと数値表です。</span><small>出典:NFDA、The Cremation Society of Great Britain</small></a></li>
+</ul>
+<h2>ゲーム</h2>
+<ul class="list">
+<li><a class="item" href="https://claude.ai/artifact/J5WGjenMimWy8NYmkXUuaU"><strong>ドット・ダイバーズ</strong><span>編隊から敵が急降下してくる、ドット絵風のシューティングゲームです。</span></a></li>
+<li><a class="item" href="https://claude.ai/artifact/QgXWSQUKTYQEsSVab2iZCu"><strong>ドット・レイダーズ</strong><span>キーボードでもタッチ操作でも遊べる、ドット絵風のシューティングゲームです。</span></a></li>
+</ul>
+</main>
+<footer>
+<p>いずれも個人が作成した非公式のページで、IFSAなど出典元の団体とは関係ありません。出典と注意事項は各ページをご覧ください。</p>
+<p><a href="https://github.com/mosriteowner">GitHub</a></p>
+</footer>
+</div>
+</body>
+</html>
