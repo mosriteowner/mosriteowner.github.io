@@ -29,7 +29,7 @@ table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:ta
 #list{max-height:430px;overflow-y:auto}
 .row{display:grid;grid-template-columns:5em 1fr 3em;gap:8px;align-items:center;width:100%;min-height:32px;padding:2px 4px;border:0;border-radius:4px;text-align:left;font-size:14px}
 .row s{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--c3);min-width:2px}.row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}.row.on{background:var(--zero);font-weight:700}
-section{margin-top:28px}.scroll{overflow-x:auto}#tr{min-width:520px;font-size:15px}#tr b{font-size:17px}#find{font-size:17px;font-weight:700;margin:6px 0}footer{margin-top:28px;border-top:1px solid var(--line);padding-top:12px}footer p{margin-bottom:6px}footer a{color:var(--act)}
+section{margin-top:28px}section p{margin:0 0 8px}section a{color:var(--act)}#ps b{font-size:30px;font-variant-numeric:tabular-nums}#pl{max-width:640px;margin-bottom:12px}#pl .row{min-height:28px}#find{font-size:17px;font-weight:700;margin:6px 0}footer{margin-top:28px;border-top:1px solid var(--line);padding-top:12px}footer p{margin-bottom:6px}footer a{color:var(--act)}
 @media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}#list{max-height:none}button{padding:6px 11px}}
 </style></head><body><main>
 <h1>都道府県別 火葬場の経営主体</h1>
@@ -45,7 +45,9 @@ section{margin-top:28px}.scroll{overflow-x:auto}#tr{min-width:520px;font-size:15
 <div class="leg" id="leg"></div><p class="sub">色の段階は、経営主体と数える施設の組み合わせに合わせて変わります。</p></div>
 <div><div id="det"></div><h2 id="lh"></h2><div id="list"></div><p class="sub" id="zero"></p></div>
 </div>
-<section><h2>稼働中の「その他」の推移</h2><div class="scroll"><table id="tr"></table></div></section>
+<section><h2>民間企業が設置する火葬場</h2><p id="ps"></p><div id="pl"></div>
+<p class="sub">上の地図とは別の資料による数です。地図の「その他」には、会社のほかに地域の団体なども含まれます。時点も数え方も異なるため、両方の数は一致しません。</p>
+<p class="sub">出典：<a id="pu">日本環境斎苑協会「火葬場の現状」</a>表1-4を加工して作成。</p></section>
 <footer>
 <p>「稼働中」は、統計の「恒常的に使用している火葬場」(過去1年以内に稼働実績のある火葬場)です。「総数」には、過去1年に稼働実績のない施設も含まれます。</p>
 <p>「その他」は上の3つ以外の経営主体で、会社と地域の団体などを区別していません。</p>
@@ -69,13 +71,15 @@ $('mea').innerHTML=MEA.map((t,i)=>`<button id="m${i}">${t}</button>`).join('');
 $('yr').innerHTML=YS.map((t,i)=>`<button id="y${i}">${t}</button>`).join('');
 const g=p=>`<g data-p="${p}"><path d="${G[p]}"/></g>`;
 $('map').innerHTML=`<rect x="186" y="30" width="200" height="112" rx="4"/><text x="194" y="47">沖縄県</text><svg x="190" y="46" width="192" height="94" viewBox="8 546 166 88">${g('沖縄県')}</svg>`+P.filter(p=>p!='沖縄県').map(g).join('');
-// 推移と要約はデータから作るので、年度を足せば自動で変わる
+// 要約はデータから作るので、年度を足せば自動で変わる
 const rank=y=>P.map(p=>[val(p,3,0,y),p]).sort((a,b)=>b[0]-a[0]);
-const share=(p,y)=>(val(p,3,0,y)/val(p,4,0,y)*100).toFixed(1)+'%';
 {const top=YS.every(y=>rank(y)[0][1]=='東京都'&&rank(y)[1][0]<rank(y)[0][0]),L=YS[YS.length-1],n=val('東京都',3,0,L);
 $('find').textContent=top?`稼働中の「その他」は、${YS[0]}年度から${L}年度まで毎年、東京都が最多です。${L}年度は全国${val('',3,0,L)}か所のうち${n}か所でした。`:`${L}年度の稼働中の「その他」は、東京都が${n}か所、全国が${val('',3,0,L)}か所です。`;
-$('tr').innerHTML='<thead><tr><th>年度</th><th>東京都</th><th>東京都を除く最多</th><th>全国</th><th>東京都の稼働中に占める割合</th><th>全国の稼働中に占める割合</th></tr></thead><tbody>'+YS.map(y=>{const r=rank(y).filter(x=>x[1]!='東京都'),q=r.filter(x=>x[0]==r[0][0]).map(x=>x[1]).join('、');return `<tr><th scope="row">${y}年度</th><td><b>${val('東京都',3,0,y)}</b></td><td>${r[0][0]}（${q}）</td><td>${val('',3,0,y)}</td><td>${share('東京都',y)}</td><td>${share('',y)}</td></tr>`}).join('')+'</tbody>';
 $('src').innerHTML=YS.map(y=>`<a href="https://www.e-stat.go.jp/stat-search/files?stat_infid=${Y[y].id}">${y}年度</a>`).join('、')}
+{const V={"時点":"令和8年4月","url":"https://www.j-sec.jp/files/f_1779261142.pdf","全国":14,"会社数":9,"火葬場総数":1384,"県":{"埼玉県":1,"東京都":8,"神奈川県":1,"大阪府":1,"徳島県":1,"愛媛県":1,"沖縄県":1}},L=Object.entries(V.県).sort((a,b)=>b[1]-a[1]),[t,n]=L[0];
+$('ps').innerHTML=`${V.時点}現在、全国 <b>${V.全国}</b> か所（${V.会社数}社）。このうち${t}が <b>${n}</b> か所で、${Math.round(n/V.全国*100)}%を占めます。`;
+$('pl').innerHTML=L.map(([p,v])=>`<div class="row"><span>${p}</span><span><s style="width:${v/n*100}%"></s></span><em>${v}</em></div>`).join('');
+$('pu').href=V.url}
 function draw(){
  YS.forEach((t,i)=>$('y'+i).setAttribute('aria-pressed',t==yr));
  OWN.forEach((_,i)=>$('o'+i).setAttribute('aria-pressed',i==o));MEA.forEach((_,i)=>$('m'+i).setAttribute('aria-pressed',i==m));
